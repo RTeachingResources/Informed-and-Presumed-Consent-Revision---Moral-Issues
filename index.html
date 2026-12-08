@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Higher RMPS: Presumed &amp; Informed Consent — Fling the Teacher!</title>
+  <!-- Lexend: Research-backed font designed for reading fluency and dyslexia accessibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Vibrant Fortnite-inspired bright island & storm-shield palette */
+      --bg-main: #1e1b4b;
+      --bg-card: #2e1065;
+      --bg-option: #1d4ed8;
+      --bg-option-hover: #0284c7;
+      --border-gold: #facc15;
+      --border-neon: #38bdf8;
+      --border-subtle: #818cf8;
+      --text-primary: #f8fafc;
+      --text-muted: #e0e7ff;
+      --accent-gold: #fde047;
+      --accent-cyan: #22d3ee;
+      --correct-bg: #15803d;
+      --correct-border: #4ade80;
+      --wrong-bg: #be123c;
+      --wrong-border: #fda4af;
+      --font-family: 'Lexend', Verdana, Arial, sans-serif;
+      --letter-spacing: 0.03em;
+      --word-spacing: 0.08em;
+    }
+
+    /* High-legibility cream mode toggle for students who prefer dark text on cream */
+    body.cream-mode {
+      --bg-main: #fdfbf7;
+      --bg-card: #f3efe6;
+      --bg-option: #e7e1d3;
+      --bg-option-hover: #d6ceb9;
+      --border-gold: #b45309;
+      --border-neon: #0369a1;
+      --border-subtle: #94a3b8;
+      --text-primary: #1e293b;
+      --text-muted: #334155;
+      --accent-gold: #b45309;
+      --accent-cyan: #0369a1;
+      --correct-bg: #bbf7d0;
+      --correct-border: #15803d;
+      --wrong-bg: #fecaca;
+      --wrong-border: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: linear-gradient(160deg, #1e1b4b 0%, #312e81 45%, #4c1d95 100%);
+      color: var(--text-primary);
+      letter-spacing: var(--letter-spacing);
+      word-spacing: var(--word-spacing);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    body.cream-mode {
+      background: var(--bg-main);
+    }
+
+    /* Top Bar */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 3px solid var(--border-gold);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .brand span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .accessibility-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      background: rgba(15, 23, 42, 0.35);
+      color: var(--text-primary);
+      border: 2px solid var(--border-neon);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    body.cream-mode .tool-btn {
+      background: transparent;
+    }
+
+    .tool-btn:hover, .tool-btn:focus-visible {
+      border-color: var(--border-gold);
+      outline: none;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    /* Start & End Screens */
+    .screen-card {
+      background-color: var(--bg-card);
+      border: 3px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 760px;
+      margin: 1rem auto;
+      text-align: left;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .screen-card h2 {
+      color: var(--accent-gold);
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .screen-card p, .screen-card li {
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .screen-card ul {
+      padding-left: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .primary-btn {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      color: #0f172a;
+      border: 2px solid #fef08a;
+      border-radius: 12px;
+      padding: 0.9rem 1.85rem;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 52px;
+      display: inline-block;
+      box-shadow: 0 4px 0 #a16207;
+      transition: transform 0.1s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .primary-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #a16207;
+    }
+
+    /* BRIGHT FORTNITE-STYLE ISLAND & CATAPULT ARENA */
+    .arena-stage {
+      position: relative;
+      width: 100%;
+      height: 255px;
+      border-radius: 16px;
+      border: 3px solid var(--border-gold);
+      overflow: hidden;
+      /* Vibrant Fortnite sky + purple storm glow + sunny island horizon */
+      background: linear-gradient(180deg, #4f46e5 0%, #0ea5e9 38%, #38bdf8 66%, #bae6fd 78%, #22c55e 78%, #15803d 100%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Distant Island Hills */
+    .hill-back {
+      position: absolute;
+      bottom: 44px;
+      left: 28%;
+      width: 48%;
+      height: 75px;
+      background: #16a34a;
+      border-radius: 50% 50% 0 0;
+      z-index: 1;
+    }
+
+    .hill-right {
+      position: absolute;
+      bottom: 44px;
+      right: -5%;
+      width: 42%;
+      height: 92px;
+      background: #15803d;
+      border-radius: 60% 40% 0 0;
+      z-index: 2;
+    }
+
+    /* Bright Sun & Floating Supply Drop Balloon */
+    .arena-sun {
+      position: absolute;
+      top: 16px;
+      right: 32px;
+      width: 46px;
+      height: 46px;
+      background: #fde047;
+      border-radius: 50%;
+      box-shadow: 0 0 25px #fef08a;
+      z-index: 1;
+    }
+
+    .supply-balloon {
+      position: absolute;
+      top: 22px;
+      left: 56%;
+      width: 34px;
+      height: 46px;
+      z-index: 2;
+      animation: floatDrop 3.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatDrop {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(12px); }
+    }
+
+    /* Foreground Grass Turf */
+    .arena-ground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 52px;
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 25%, #166534 100%);
+      border-top: 4px solid #86efac;
+      z-index: 4;
+    }
+
+    /* Target Bullseye on the Right Side of Island */
+    .target-zone {
+      position: absolute;
+      bottom: 48px;
+      right: 8%;
+      width: 56px;
+      height: 24px;
+      background: radial-gradient(ellipse at center, #ef4444 0%, #ef4444 30%, #ffffff 31%, #ffffff 60%, #ef4444 61%);
+      border: 2px solid #0f172a;
+      border-radius: 50%;
+      z-index: 5;
+    }
+
+    /* Catapult & Teacher Container */
+    .catapult-rig {
+      position: absolute;
+      bottom: 46px;
+      left: 6%;
+      width: 190px;
+      height: 150px;
+      z-index: 6;
+    }
+
+    /* Catapult Arm Rotation during Launch */
+    #catapultArmGroup {
+      transform-origin: 96px 104px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .catapult-rig.fire #catapultArmGroup {
+      transform: rotate(62deg);
+    }
+
+    /* Flying Teacher Sprite (Hidden until launch) */
+    .flying-teacher {
+      position: absolute;
+      bottom: 120px;
+      left: 11%;
+      width: 54px;
+      height: 70px;
+      z-index: 8;
+      pointer-events: none;
+      display: none;
+    }
+
+    .flying-teacher.airborne {
+      display: block;
+      animation: flingArc 1.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes flingArc {
+      0% {
+        left: 11%;
+        bottom: 120px;
+        transform: rotate(0deg) scale(1);
+      }
+      45% {
+        left: 48%;
+        bottom: 205px;
+        transform: rotate(360deg) scale(1.1);
+      }
+      85% {
+        left: 83%;
+        bottom: 58px;
+        transform: rotate(700deg) scale(1);
+      }
+      100% {
+        left: 85%;
+        bottom: 50px;
+        transform: rotate(735deg) scale(0.95);
+      }
+    }
+
+    /* Status HUD inside Arena */
+    .arena-hud {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(30, 27, 75, 0.88);
+      color: #fde047;
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 9;
+      border: 2px solid #38bdf8;
+    }
+
+    /* Question & Answer Area */
+    .question-box {
+      background-color: var(--bg-card);
+      border: 3px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .question-stem {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      text-align: left;
+    }
+
+    .stem-card {
+      background: rgba(15, 23, 42, 0.35);
+      border-left: 4px solid var(--border-neon);
+      padding: 0.65rem 0.95rem;
+      border-radius: 8px;
+      font-size: 1.02rem;
+      font-weight: 400;
+    }
+
+    body.cream-mode .stem-card {
+      background: rgba(148, 163, 184, 0.15);
+    }
+
+    .stem-card strong {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .question-prompt {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+
+    .hint-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hint-btn {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--border-neon);
+      border-radius: 999px;
+      padding: 0.45rem 1.05rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .hint-btn:hover:not(:disabled) {
+      background-color: var(--bg-option-hover);
+      color: #ffffff;
+    }
+
+    .hint-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hint-display {
+      background-color: var(--bg-card);
+      border-left: 5px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 0.85rem 1.15rem;
+      display: none;
+      font-size: 0.96rem;
+    }
+
+    .hint-display.active {
+      display: block;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .option-btn {
+      background-color: var(--bg-option);
+      color: var(--text-primary);
+      border: 2px solid var(--border-neon);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      font-family: inherit;
+      font-size: 1.02rem;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      min-height: 64px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--bg-option-hover);
+      border-color: var(--border-gold);
+      color: #ffffff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .option-letter {
+      color: var(--accent-gold);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .option-letter,
+    .option-btn.wrong .option-letter {
+      color: inherit;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      background-color: var(--bg-card);
+      border: 3px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: none;
+    }
+
+    .feedback-box.active {
+      display: block;
+    }
+
+    .feedback-box.is-correct {
+      border-color: var(--correct-border);
+    }
+
+    .feedback-box.is-wrong {
+      border-color: var(--wrong-border);
+    }
+
+    .feedback-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .feedback-explanation {
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      main {
+        padding: 0.85rem;
+      }
+
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .arena-stage {
+        height: 215px;
+      }
+
+      .catapult-rig {
+        left: 2%;
+        transform: scale(0.84);
+        transform-origin: bottom left;
+      }
+
+      .question-prompt {
+        font-size: 1.06rem;
+      }
+
+      .screen-card {
+        padding: 1.35rem;
+        margin: 0.5rem auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>Higher RMPS: Presumed &amp; Informed Consent</h1>
+      <span>Fling the Teacher! — Build the Catapult to Launch the Teacher</span>
+    </div>
+    <div class="accessibility-bar">
+      <button type="button" class="tool-btn" id="toggleSoundBtn" aria-label="Toggle sound effects">Sound: On</button>
+      <button type="button" class="tool-btn" id="toggleThemeBtn" aria-label="Switch colour theme">Cream Background</button>
+      <button type="button" class="tool-btn" id="toggleSpacingBtn" aria-label="Increase text spacing">Extra Spacing: Off</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen-card">
+      <h2>Presumed &amp; Informed Consent: Fling the Teacher!</h2>
+      <p>Test your Higher RMPS <strong>Knowledge &amp; Understanding (KU)</strong> and <strong>Analysis (A)</strong> on Presumed Consent, Informed Consent, and the moral issues arising from them.</p>
+      <ul>
+        <li>Answer <strong>10 questions correctly</strong> to build all 10 pieces of the catapult.</li>
+        <li>Each <strong>correct answer</strong> adds a new part to your catapult—once all 10 pieces are built, you get to <strong>fling the teacher</strong> across the island!</li>
+        <li><strong>Wrong answers</strong> don't build a piece—a fresh question from the consent bank will rotate in so you can keep building until all 10 parts are complete.</li>
+        <li>Questions and answer letters (A, B, C, D) shuffle randomly every time you play.</li>
+      </ul>
+      <button type="button" class="primary-btn" id="startBtn">Drop In &amp; Build Catapult</button>
+    </section>
+
+    <!-- ACTIVE GAME AREA -->
+    <section id="gameArea" class="hidden" aria-live="polite" style="display: flex; flex-direction: column; gap: 1.1rem;">
+      
+      <!-- BRIGHT FORTNITE-STYLE ISLAND & CATAPULT ARENA -->
+      <div class="arena-stage" role="img" aria-label="Bright island battle arena with a catapult being constructed to launch a cartoon teacher">
+        <div class="arena-hud" id="arenaHud">Catapult Built: 0 / 10 Parts</div>
+        <div class="arena-sun"></div>
+        <div class="hill-back"></div>
+        <div class="hill-right"></div>
+
+        <!-- Supply Drop Balloon -->
+        <div class="supply-balloon" aria-hidden="true">
+          <svg viewBox="0 0 40 56" width="100%" height="100%">
+            <path d="M6 20 Q20 0 34 20 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+            <line x1="10" y1="20" x2="14" y2="34" stroke="#f8fafc" stroke-width="1.5"/>
+            <line x1="30" y1="20" x2="26" y2="34" stroke="#f8fafc" stroke-width="1.5"/>
+            <rect x="12" y="34" width="16" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <!-- Target Bullseye -->
+        <div class="target-zone"></div>
+
+        <!-- 10-Piece Progressive Catapult & Seated Teacher -->
+        <div id="catapultRig" class="catapult-rig">
+          <svg viewBox="0 0 210 165" width="100%" height="100%" aria-hidden="true">
+            <!-- Part 1: Heavy Wooden Base Frame -->
+            <g id="part1" opacity="0">
+              <rect x="18" y="132" width="150" height="16" rx="4" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+              <rect x="30" y="122" width="126" height="10" rx="2" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+            </g>
+
+            <!-- Part 2: Back & Front Wooden Wheels -->
+            <g id="part2" opacity="0">
+              <circle cx="42" cy="146" r="14" fill="#78350f" stroke="#fde047" stroke-width="3"/>
+              <circle cx="42" cy="146" r="4" fill="#fde047"/>
+              <circle cx="144" cy="146" r="14" fill="#78350f" stroke="#fde047" stroke-width="3"/>
+              <circle cx="144" cy="146" r="4" fill="#fde047"/>
+            </g>
+
+            <!-- Part 3: Left & Right A-Frame Upright Towers -->
+            <g id="part3" opacity="0">
+              <polygon points="72,122 92,52 104,52 88,122" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
+              <polygon points="122,122 102,52 90,52 108,122" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+            </g>
+
+            <!-- Part 4: Crossbar & Iron Pivot Axle -->
+            <g id="part4" opacity="0">
+              <rect x="78" y="54" width="38" height="12" rx="3" fill="#d97706" stroke="#451a03" stroke-width="2"/>
+              <circle cx="96" cy="104" r="9" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/>
+            </g>
+
+            <!-- Part 5: Heavy Counterweight Box -->
+            <g id="part5" opacity="0">
+              <rect x="128" y="76" width="32" height="34" rx="4" fill="#475569" stroke="#0f172a" stroke-width="2.5"/>
+              <text x="144" y="97" font-size="11" font-weight="bold" fill="#fde047" text-anchor="middle">10T</text>
+            </g>
+
+            <!-- Rotating Throwing Arm Group (Parts 6, 7, 8, 9, 10) -->
+            <g id="catapultArmGroup">
+              <!-- Part 6: Main Throwing Beam -->
+              <g id="part6" opacity="0">
+                <rect x="22" y="98" width="128" height="11" rx="4" transform="rotate(-24 96 104)" fill="#d97706" stroke="#451a03" stroke-width="2.5"/>
+              </g>
+
+              <!-- Part 7: Launch Bucket / Seat -->
+              <g id="part7" opacity="0">
+                <path d="M14 124 Q28 144 48 134 L44 120 L18 114 Z" fill="#2563eb" stroke="#fde047" stroke-width="2.5"/>
+              </g>
+
+              <!-- Part 8: Tension Rope & Spring Coil -->
+              <g id="part8" opacity="0">
+                <line x1="96" y1="60" x2="36" y2="122" stroke="#fef08a" stroke-width="3" stroke-dasharray="5,3"/>
+                <circle cx="144" cy="82" r="6" fill="#22d3ee" stroke="#0f172a" stroke-width="2"/>
+              </g>
+
+              <!-- Part 9: Teacher Seated in the Bucket -->
+              <g id="part9" opacity="0">
+                <!-- Body & Tweed Jacket -->
+                <rect x="22" y="94" width="20" height="24" rx="5" fill="#7c3aed" stroke="#1e1b4b" stroke-width="2"/>
+                <!-- Tie -->
+                <polygon points="32,96 29,110 32,114 35,110" fill="#fde047"/>
+                <!-- Head -->
+                <circle cx="32" cy="81" r="11" fill="#fed7aa" stroke="#1e1b4b" stroke-width="2"/>
+                <!-- Glasses -->
+                <circle cx="28" cy="80" r="3.2" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <circle cx="36" cy="80" r="3.2" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                <line x1="31.2" y1="80" x2="32.8" y2="80" stroke="#0f172a" stroke-width="1.5"/>
+                <!-- Hair -->
+                <path d="M21 78 Q32 66 43 78" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+              </g>
+
+              <!-- Part 10: Ready-to-Fire Rocket Boosters -->
+              <g id="part10" opacity="0">
+                <rect x="12" y="128" width="14" height="8" rx="3" fill="#ef4444" stroke="#fde047" stroke-width="1.5"/>
+                <polygon points="12,129 4,132 12,135" fill="#fde047"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Flying Teacher Animation Sprite -->
+        <div id="flyingTeacher" class="flying-teacher" aria-hidden="true">
+          <svg viewBox="0 0 60 80" width="100%" height="100%">
+            <rect x="18" y="34" width="24" height="28" rx="6" fill="#7c3aed" stroke="#1e1b4b" stroke-width="2.5"/>
+            <polygon points="30,36 26,52 30,57 34,52" fill="#fde047"/>
+            <rect x="8" y="30" width="10" height="20" rx="4" transform="rotate(-35 13 35)" fill="#7c3aed"/>
+            <rect x="42" y="30" width="10" height="20" rx="4" transform="rotate(35 47 35)" fill="#7c3aed"/>
+            <circle cx="30" cy="20" r="13" fill="#fed7aa" stroke="#1e1b4b" stroke-width="2.5"/>
+            <circle cx="25" cy="19" r="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <circle cx="35" cy="19" r="3.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+            <circle cx="30" cy="26" r="3" fill="#991b1b"/>
+          </svg>
+        </div>
+
+        <!-- Grass Ground -->
+        <div class="arena-ground"></div>
+      </div>
+
+      <!-- HINT & PROGRESS BAR -->
+      <div class="hint-bar">
+        <button type="button" class="hint-btn" id="hintBtn">Use Exam Clue (3 left)</button>
+        <span id="scoreTracker" style="font-weight: 700; color: var(--accent-gold);">Parts Built: 0 / 10 | Attempts: 0</span>
+      </div>
+
+      <div id="hintDisplay" class="hint-display"></div>
+
+      <!-- QUESTION BOX -->
+      <div class="question-box">
+        <div class="question-meta">
+          <span id="questionCounter">Question 1 (Building Part 1 of 10)</span>
+          <span id="questionCategory">Presumed &amp; Informed Consent</span>
+        </div>
+        <div id="questionContainer" class="question-stem"></div>
+      </div>
+
+      <!-- ANSWER OPTIONS -->
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <!-- FEEDBACK BOX -->
+      <div id="feedbackBox" class="feedback-box">
+        <div id="feedbackTitle" class="feedback-title"></div>
+        <p id="feedbackExplanation" class="feedback-explanation"></p>
+        <button type="button" class="primary-btn" id="nextBtn">Next Question</button>
+      </div>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="endScreen" class="screen-card hidden">
+      <h2 id="endTitle">Victory Royale! Teacher Launched!</h2>
+      <p id="endSummary"></p>
+      <p id="endScoreDetails"></p>
+      <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+        <button type="button" class="primary-btn" id="refireBtn">Fling Again!</button>
+        <button type="button" class="tool-btn" id="restartBtn" style="min-height: 52px; padding: 0.9rem 1.4rem; font-size: 1rem;">Play Again (New Shuffle)</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // STRICTLY SOURCED FROM: "Consent (Presumed & Informed), the Moral Issues arising from them"
+    // Excludes all other topics, religious/non-religious responses, and meta-references.
+    const QUESTION_BANK = [
+      {
+        moralIssue: null,
+        ku: null,
+        prompt: "What is meant by giving consent to organ donation?",
+        correct: "Giving permission for something to happen or agreeing to something happening.",
+        distractors: [
+          "Assuming that every adult under 16 is automatically registered as an organ donor.",
+          "Allowing hospitals to recover organs before death if a recipient is in urgent need.",
+          "Requiring a court order before any medical treatment or transplant can take place."
+        ],
+        hint: "Focus on the basic definition of consent before comparing opt-in and opt-out systems.",
+        explanation: "KU: To give consent is to give permission for something to happen or to agree to something happening."
+      },
+      {
+        moralIssue: null,
+        ku: null,
+        prompt: "How does a presumed consent (opt-out) system operate?",
+        correct: "It presumes that because a person has not removed their consent, they are happy to donate their organs (though they can still opt out online, verbally, or in writing).",
+        distractors: [
+          "It requires every citizen to actively sign up to an online register before their organs can ever be used.",
+          "It forbids individuals from recording an opt-out decision once they reach the age of 16.",
+          "It only applies to living kidney donations between blood-related family members."
+        ],
+        hint: "Think about what changes in an opt-out system: the 'default position' rather than the right to choose.",
+        explanation: "KU: Opt-out systems for organ donation presume consent as you are presuming that because a person has not removed their consent, they are thus happy to donate their organs. People are making the same choice, it is just the default position that is changed."
+      },
+      {
+        moralIssue: null,
+        ku: null,
+        prompt: "Under the Human Tissue (Authorisation) (Scotland) Act 2019 (which came into force in March 2021), who is covered by presumed consent in Scotland?",
+        correct: "Most adults aged 16+ may be considered willing to donate their organs and tissue when they die, unless they have recorded an opt-out decision or stated they do not wish to donate.",
+        distractors: [
+          "All children under 16, regardless of whether their parents or guardians object.",
+          "Only adults aged 25+ who have never visited a hospital in Scotland.",
+          "Every resident in Scotland with zero option to record an opt-out decision."
+        ],
+        hint: "Check the age threshold (16+) and the condition about recording an opt-out decision.",
+        explanation: "KU: Under the Human Tissue (Authorisation) (Scotland) Act 2019 (March 2021), most adults aged 16+ may be considered to be willing to donate their organs and tissue when they die, unless they have recorded an opt out decision, or stated that they don't wish to donate."
+      },
+      {
+        moralIssue: "Whether or not presumed consent is a breach of our human rights.",
+        ku: "Article 1 of the Human Rights documents states: \"All human beings are… endowed with reason and conscience.\"",
+        prompt: "If the Moral Issue is whether presumed consent breaches human rights and that is the KU, what is the matching Analysis (A) point?",
+        correct: "This implies that people should be free to make decisions using 'reason' and consulting with their own conscience; informed consent allows this active choice, whereas presumed consent doesn't always allow for it.",
+        distractors: [
+          "This implies that taking organs from a body after death is degrading treatment under Article 5.",
+          "This implies that the government is relying on people remaining naïve in their understanding of organ donation.",
+          "This implies that 90% of people in the UK support organ donation in national surveys."
+        ],
+        hint: "Connect being 'endowed with reason and conscience' to making an active choice versus a presumed one.",
+        explanation: "Matching A: This implies that people should be free to make decisions using 'reason' and consulting with their own conscience. Informed consent allows people to make an active choice, whereas presumed consent doesn't always allow for this choice."
+      },
+      {
+        moralIssue: "Whether or not presumed consent is a breach of our human rights.",
+        ku: "Article 3 of the Human Rights document states: \"Everyone has the right to life, liberty and the security of person.\"",
+        prompt: "What is the matching Analysis (A) point for this Moral Issue and KU?",
+        correct: "This implies that presumed consent strongly supports the transplant recipient's right to life, and hard opt-out systems (like in Austria) clearly favour the right to life of the recipient over any rights of the donor.",
+        distractors: [
+          "This implies that passive consent is insufficient under the Human Tissue Authority.",
+          "This implies that people who are civically active will switch to opting out as a protest.",
+          "This implies that body autonomy allows a person to govern their body without coercion."
+        ],
+        hint: "Compare the recipient's 'right to life' with the donor's rights in hard opt-out systems like Austria.",
+        explanation: "Matching A: This implies that presumed consent strongly supports the transplant recipient's right to life. Hard opt-out systems in countries like Austria do not allow the family to decide, clearly favouring the right to life of the recipient over any rights of the donor."
+      },
+      {
+        moralIssue: "Whether or not presumed consent is a breach of our human rights.",
+        ku: "Article 5 of the Human Rights document states: \"No one shall be subjected to torture or to cruel, inhuman or degrading treatment or punishment.\"",
+        prompt: "What is the matching Analysis (A) point for this Moral Issue and KU?",
+        correct: "This implies that taking organs from the body, even after death, is degrading or inhuman, so organ donation could go against Article 5 as in many cultures and religions the body should remain whole, even in death.",
+        distractors: [
+          "This implies that soft presumed consent has no legal barriers under the European Convention on Human Rights.",
+          "This implies that only 33% of people registered under the old opt-in system.",
+          "This implies that hard opt-out systems always let the family make the final decision."
+        ],
+        hint: "Connect 'degrading treatment' in Article 5 to keeping the body whole after death.",
+        explanation: "Matching A: This implies that taking organs from the body, even after death, is degrading or inhuman. So, organ donation could go against Article 5, as in many cultures and religions the body should remain whole, even in death."
+      },
+      {
+        moralIssue: "Whether or not presumed consent violates donor autonomy.",
+        ku: "Body autonomy is the right for a person to govern what happens to their body without external influence or coercion.",
+        prompt: "If the Moral Issue is donor autonomy and that is the KU, what is the matching Analysis (A) point?",
+        correct: "This implies that removal of organs without explicit consent shows a blatant violation of a person's autonomy as the choice is being taken from them.",
+        distractors: [
+          "This implies that Article 3 protects the transplant recipient's right to life over the donor.",
+          "This implies that informed consent reduces the total number of organs available for transplant.",
+          "This implies that GDPR requires consent to be signified by clear affirmative action."
+        ],
+        hint: "Focus on what removing organs without explicit consent does to a person's choice.",
+        explanation: "Matching A: This implies that removal of organs without explicit consent shows a blatant violation of a person's autonomy as the choice is being taken from them."
+      },
+      {
+        moralIssue: "Whether or not presumed consent violates donor autonomy.",
+        ku: "While there is no property in a dead body in law, under an opt-out scheme control over a corpse's organs automatically defaults to the state (in the absence of a registered preference or strong family objection).",
+        prompt: "What is the matching Analysis (A) point for this Moral Issue and KU?",
+        correct: "This implies that if we implement presumed consent we will end up removing organs from people who did not want them removed, meaning the government has a claim of ownership of a person's body after death.",
+        distractors: [
+          "This implies that individuals who support donation are guaranteed to join the register.",
+          "This implies that Austria uses a soft opt-out system where families always decide.",
+          "This implies that consent under GDPR can be completely passive and unrecorded."
+        ],
+        hint: "Connect control defaulting to the state to government 'ownership' of a person's body after death.",
+        explanation: "Matching A: This implies that if we implement presumed consent we will end up removing organs from the bodies of people who did not want their organs removed, meaning that the government has a claim of ownership of a person's body after death."
+      },
+      {
+        moralIssue: "Whether there is presumed consent or a presumed lack of objection.",
+        ku: "The Human Tissue Authority (HTA) states that consent is an active process (passive consent is insufficient), and GDPR requires consent to be specific, unambiguous, and signified by clear affirmative action.",
+        prompt: "If the Moral Issue is presumed consent vs. presumed lack of objection and that is the KU, what is the matching Analysis (A) point?",
+        correct: "This implies that presumed consent relies upon the reluctance or ignorance of citizens for its success, suggesting the government is relying on people remaining naïve in their understanding of organ donation.",
+        distractors: [
+          "This implies that taking organs after death breaches Article 5 on degrading treatment.",
+          "This implies that 90% of UK citizens have already opted out of organ donation.",
+          "This implies that informed consent removes a person's right to consult their own conscience."
+        ],
+        hint: "Think about what it suggests if the government relies on citizens not knowing or not acting.",
+        explanation: "Matching A: This implies that presumed consent imposes a policy which relies upon the reluctance or ignorance of citizens for its success, suggesting the government is relying on people remaining naïve in their understanding of organ donation."
+      },
+      {
+        moralIssue: null,
+        ku: null,
+        prompt: "What is informed consent (opting in)?",
+        correct: "When a person has been given all the information about what the treatment involves, including the benefits and risks, and makes their own choice about what is the right thing to do.",
+        distractors: [
+          "When the state presumes a person agrees to donate unless they submit a written objection.",
+          "When a hospital removes organs without telling the donor's family about the procedure.",
+          "When a government foundation matches kidney buyers and sellers for a fixed fee."
+        ],
+        hint: "Focus on having full information (benefits and risks) and actively opting in.",
+        explanation: "KU: Informed consent is when a person has been given all of the information about what the treatment involves, including the benefits and risks, and makes their own choice about what is the right thing to do. This would be known as opting in."
+      },
+      {
+        moralIssue: "Whether or not informed consent impacts donation numbers.",
+        ku: "Surveys over the past decade show up to 90% of people in the UK support organ donation, yet under the opt-in system only 33% of people were on the Organ Donor Register.",
+        prompt: "If the Moral Issue is whether informed consent impacts donation numbers and that is the KU, what is the matching Analysis (A) point?",
+        correct: "This implies that while individuals state they support organ donation, many were not going out of their way to register as a donor, which could impact the amount of organ donations people could benefit from.",
+        distractors: [
+          "This implies that the government is claiming ownership over a person's body after death.",
+          "This implies that hard opt-out systems violate Article 1 of the Human Rights documents.",
+          "This implies that civically active citizens are opting out in large numbers as a protest."
+        ],
+        hint: "Connect the gap between 90% support and 33% registration to the number of transplants available.",
+        explanation: "Matching A: This implies that while individuals would state that they support Organ Donation, many were not going out of their way to ensure that they were registered as a donor, which could impact the amount of organ donations done that people could benefit from."
+      },
+      {
+        moralIssue: "Whether or not informed consent impacts donation numbers.",
+        ku: "If an individual has not informed the registry system or a family member of their wishes, an opt-in system could potentially lead to their organs going to waste upon their death.",
+        prompt: "What is the matching Analysis (A) point for this Moral Issue and KU?",
+        correct: "A consequence is that while the individual may have supported organ donation, by not making their wishes explicitly known through the opt-in system, their organs have not been used, which affects the well-being of potential recipients.",
+        distractors: [
+          "A consequence is that Article 5 is breached because the body does not remain whole after burial.",
+          "This implies that soft presumed consent is illegal under the European Convention on Human Rights.",
+          "A consequence is that doctors face a conflict of interest when diagnosing brainstem death."
+        ],
+        hint: "Look at how unused organs affect 'the well-being of potential recipients'.",
+        explanation: "Matching A: A consequence is that while the individual may have supported Organ donation, by not making their wishes explicitly known through the opt-in system, their organs have not been used which affects the well-being of potential recipients."
+      },
+      {
+        moralIssue: "Whether or not informed consent honours our human rights.",
+        ku: "Article 1 of the Human Rights documents states: \"All human beings are… endowed with reason and conscience.\"",
+        prompt: "If the Moral Issue is whether informed consent honours our human rights and that is the KU, what is the matching Analysis (A) point?",
+        correct: "This implies that people should be free to make decisions using 'reason' and consulting their own conscience; informed consent allows people to make an active choice that honours their human rights, whereas presumed consent doesn't always allow this.",
+        distractors: [
+          "This implies that informed consent ignores a person's conscience and breaches Article 5.",
+          "This implies that only 33% of people in the UK believe in human rights.",
+          "This implies that the state automatically owns a person's organs if they do not opt in."
+        ],
+        hint: "Link making an 'active choice' using reason and conscience to honouring human rights.",
+        explanation: "Matching A: This implies that people should be free to make decisions using 'reason' and consulting with their own conscience. Informed consent allows people to make an active choice that honours their human rights, whereas presumed consent doesn't always allow for this choice."
+      }
+    ];
+
+    const TARGET_PARTS = 10;
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // Built-in Web Audio API Sound Effects (Zero external files needed)
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+
+      if (type === "build") {
+        // Hammer/ratchet build chime
+        [440, 554.37, 659.25].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.16, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.31);
+        });
+      } else if (type === "wrong") {
+        // Low buzzer tone
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(175, now);
+        osc.frequency.linearRampToValueAtTime(125, now + 0.32);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.33);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.34);
+      } else if (type === "fling") {
+        // Catapult twang + rising whistle + Victory Royale fanfare
+        const whoosh = ctx.createOscillator();
+        const whooshGain = ctx.createGain();
+        whoosh.type = "sine";
+        whoosh.frequency.setValueAtTime(220, now);
+        whoosh.frequency.exponentialRampToValueAtTime(980, now + 0.75);
+        whooshGain.gain.setValueAtTime(0.2, now);
+        whooshGain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+        whoosh.connect(whooshGain);
+        whooshGain.connect(ctx.destination);
+        whoosh.start(now);
+        whoosh.stop(now + 0.82);
+
+        const fanfare = [523.25, 659.25, 783.99, 1046.50];
+        fanfare.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + 0.85 + idx * 0.11);
+          gain.gain.setValueAtTime(0.18, now + 0.85 + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85 + idx * 0.11 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + 0.85 + idx * 0.11);
+          osc.stop(now + 0.85 + idx * 0.11 + 0.46);
+        });
+      }
+    }
+
+    // Game State
+    let questionDeck = [];
+    let partsBuilt = 0;
+    let totalAttempts = 0;
+    let hintsRemaining = 3;
+    let hintUsedThisQuestion = false;
+    let answeredCurrent = false;
+    let currentQuestion = null;
+    let currentShuffledOptions = [];
+
+    // DOM Elements
+    const startScreen = document.getElementById("startScreen");
+    const gameArea = document.getElementById("gameArea");
+    const endScreen = document.getElementById("endScreen");
+
+    const arenaHud = document.getElementById("arenaHud");
+    const scoreTracker = document.getElementById("scoreTracker");
+    const catapultRig = document.getElementById("catapultRig");
+    const flyingTeacher = document.getElementById("flyingTeacher");
+
+    const hintBtn = document.getElementById("hintBtn");
+    const hintDisplay = document.getElementById("hintDisplay");
+    const questionCounter = document.getElementById("questionCounter");
+    const questionCategory = document.getElementById("questionCategory");
+    const questionContainer = document.getElementById("questionContainer");
+    const optionsGrid = document.getElementById("optionsGrid");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackExplanation = document.getElementById("feedbackExplanation");
+    const nextBtn = document.getElementById("nextBtn");
+
+    // Unbiased Fisher-Yates Shuffle
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Top-Bar Accessibility & Sound Controls
+    document.getElementById("toggleSoundBtn").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? "Sound: On" : "Sound: Off";
+      if (soundEnabled) playSound("build");
+    });
+
+    document.getElementById("toggleThemeBtn").addEventListener("click", (e) => {
+      document.body.classList.toggle("cream-mode");
+      const isCream = document.body.classList.contains("cream-mode");
+      e.target.textContent = isCream ? "Dark Island Background" : "Cream Background";
+    });
+
+    let extraSpacing = false;
+    document.getElementById("toggleSpacingBtn").addEventListener("click", (e) => {
+      extraSpacing = !extraSpacing;
+      document.documentElement.style.setProperty("--letter-spacing", extraSpacing ? "0.07em" : "0.03em");
+      document.documentElement.style.setProperty("--word-spacing", extraSpacing ? "0.16em" : "0.08em");
+      e.target.textContent = extraSpacing ? "Extra Spacing: On" : "Extra Spacing: Off";
+    });
+
+    function updateCatapultVisuals() {
+      for (let i = 1; i <= TARGET_PARTS; i++) {
+        const partEl = document.getElementById(`part${i}`);
+        if (partEl) {
+          partEl.setAttribute("opacity", i <= partsBuilt ? "1" : "0");
+        }
+      }
+      arenaHud.textContent = `Catapult Built: ${partsBuilt} / ${TARGET_PARTS} Parts`;
+      scoreTracker.textContent = `Parts Built: ${partsBuilt} / ${TARGET_PARTS} | Attempts: ${totalAttempts}`;
+    }
+
+    function getNextQuestionFromDeck() {
+      if (questionDeck.length === 0) {
+        questionDeck = shuffleArray(QUESTION_BANK);
+      }
+      return questionDeck.pop();
+    }
+
+    function startGame() {
+      getAudioContext();
+      questionDeck = shuffleArray(QUESTION_BANK);
+      partsBuilt = 0;
+      totalAttempts = 0;
+      hintsRemaining = 3;
+
+      catapultRig.classList.remove("fire");
+      flyingTeacher.classList.remove("airborne");
+      const seatedTeacher = document.getElementById("part9");
+      if (seatedTeacher) seatedTeacher.style.display = "inline";
+
+      startScreen.classList.add("hidden");
+      endScreen.classList.add("hidden");
+      gameArea.classList.remove("hidden");
+
+      updateCatapultVisuals();
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answeredCurrent = false;
+      hintUsedThisQuestion = false;
+      hintDisplay.classList.remove("active");
+      hintDisplay.innerHTML = "";
+      feedbackBox.classList.remove("active", "is-correct", "is-wrong");
+
+      hintBtn.disabled = hintsRemaining <= 0;
+      hintBtn.textContent = `Use Exam Clue (${hintsRemaining} left)`;
+
+      currentQuestion = getNextQuestionFromDeck();
+      questionCounter.textContent = `Building Catapult Part ${partsBuilt + 1} of ${TARGET_PARTS}`;
+      questionCategory.textContent = currentQuestion.moralIssue
+        ? "Skill: Match KU to Analysis (A)"
+        : "Skill: Knowledge & Understanding (KU)";
+
+      // Render structured MI + KU + Prompt if it's an Analysis matching question, or clean prompt for KU questions
+      questionContainer.innerHTML = "";
+      if (currentQuestion.moralIssue && currentQuestion.ku) {
+        const miDiv = document.createElement("div");
+        miDiv.className = "stem-card";
+        miDiv.innerHTML = `<strong>Moral Issue (MI):</strong> ${currentQuestion.moralIssue}`;
+
+        const kuDiv = document.createElement("div");
+        kuDiv.className = "stem-card";
+        kuDiv.innerHTML = `<strong>Knowledge &amp; Understanding (KU):</strong> ${currentQuestion.ku}`;
+
+        const promptP = document.createElement("p");
+        promptP.className = "question-prompt";
+        promptP.textContent = currentQuestion.prompt;
+
+        questionContainer.appendChild(miDiv);
+        questionContainer.appendChild(kuDiv);
+        questionContainer.appendChild(promptP);
+      } else {
+        const promptP = document.createElement("p");
+        promptP.className = "question-prompt";
+        promptP.textContent = currentQuestion.prompt;
+        questionContainer.appendChild(promptP);
+      }
+
+      // Shuffle all 4 options so the correct answer letter varies randomly every time
+      const rawOptions = [
+        { text: currentQuestion.correct, isCorrect: true },
+        ...currentQuestion.distractors.map(d => ({ text: d, isCorrect: false }))
+      ];
+      currentShuffledOptions = shuffleArray(rawOptions);
+
+      optionsGrid.innerHTML = "";
+      currentShuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}:</span><span>${opt.text}</span>`;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      totalAttempts++;
+      hintBtn.disabled = true;
+
+      const buttons = Array.from(optionsGrid.querySelectorAll(".option-btn"));
+      buttons.forEach(b => b.disabled = true);
+
+      const chosen = currentShuffledOptions[selectedIdx];
+      const correctIdx = currentShuffledOptions.findIndex(o => o.isCorrect);
+
+      buttons[correctIdx].classList.add("correct");
+      feedbackBox.classList.add("active");
+
+      if (chosen.isCorrect) {
+        partsBuilt++;
+        playSound("build");
+        updateCatapultVisuals();
+
+        feedbackBox.classList.add("is-correct");
+        feedbackExplanation.textContent = currentQuestion.explanation;
+
+        if (partsBuilt >= TARGET_PARTS) {
+          feedbackTitle.textContent = "Catapult 100% Built! Ready to Fling the Teacher!";
+          nextBtn.textContent = "FLING THE TEACHER!";
+          nextBtn.onclick = () => triggerTeacherLaunch();
+        } else {
+          feedbackTitle.textContent = `Spot on! Part ${partsBuilt} of ${TARGET_PARTS} added to your catapult.`;
+          nextBtn.textContent = "Next Question";
+          nextBtn.onclick = () => loadQuestion();
+        }
+      } else {
+        buttons[selectedIdx].classList.add("wrong");
+        playSound("wrong");
+        updateCatapultVisuals();
+
+        feedbackBox.classList.add("is-wrong");
+        feedbackTitle.textContent = `Not quite — The correct answer was ${LETTERS[correctIdx]}. No catapult part built!`;
+        feedbackExplanation.textContent = currentQuestion.explanation;
+        nextBtn.textContent = "Try Another Question";
+        nextBtn.onclick = () => loadQuestion();
+      }
+    }
+
+    function triggerTeacherLaunch() {
+      nextBtn.disabled = true;
+      playSound("fling");
+
+      // Hide seated teacher in bucket and fire catapult arm + flying sprite
+      const seatedTeacher = document.getElementById("part9");
+      if (seatedTeacher) seatedTeacher.style.display = "none";
+
+      catapultRig.classList.remove("fire");
+      flyingTeacher.classList.remove("airborne");
+      void catapultRig.offsetWidth; // force reflow for clean replay
+
+      catapultRig.classList.add("fire");
+      flyingTeacher.classList.add("airborne");
+      arenaHud.textContent = "WHOOSH! Teacher Launched Across the Island!";
+
+      setTimeout(() => {
+        nextBtn.disabled = false;
+        showEndScreen();
+      }, 1750);
+    }
+
+    function showEndScreen() {
+      gameArea.classList.add("hidden");
+      endScreen.classList.remove("hidden");
+
+      const accuracy = Math.round((TARGET_PARTS / totalAttempts) * 100);
+      document.getElementById("endTitle").textContent = "Victory Royale! You Flung the Teacher!";
+      document.getElementById("endSummary").textContent =
+        `You built all ${TARGET_PARTS} catapult parts on Presumed & Informed Consent and launched the teacher across the island!`;
+      document.getElementById("endScoreDetails").textContent =
+        `Final Accuracy: ${TARGET_PARTS} correct out of ${totalAttempts} questions (${accuracy}%). Click "Fling Again!" to watch the launch again or start a fresh shuffled round.`;
+    }
+
+    // Fling Again replay button on end screen
+    document.getElementById("refireBtn").addEventListener("click", () => {
+      endScreen.classList.add("hidden");
+      gameArea.classList.remove("hidden");
+      triggerTeacherLaunch();
+    });
+
+    // Exam Clue Button
+    hintBtn.addEventListener("click", () => {
+      if (hintsRemaining <= 0 || hintUsedThisQuestion || answeredCurrent) return;
+      hintsRemaining--;
+      hintUsedThisQuestion = true;
+      hintBtn.disabled = true;
+      hintBtn.textContent = `Use Exam Clue (${hintsRemaining} left)`;
+
+      hintDisplay.innerHTML = `<strong>Exam Clue:</strong> ${currentQuestion.hint}`;
+      hintDisplay.classList.add("active");
+    });
+
+    document.getElementById("startBtn").addEventListener("click", startGame);
+    document.getElementById("restartBtn").addEventListener("click", startGame);
+  </script>
+</body>
+</html>
